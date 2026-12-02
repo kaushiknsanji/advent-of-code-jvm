@@ -2,7 +2,7 @@
  * Problem: Day1: Dusty Shed
  * https://adventofcode.com/2026/day/1
  *
- * @author <a href='mailto:kaushiknsanji@hotmail.com'>Kaushik N Sanji</a>
+ * @author <a href='mailto:kaushiknsanji@gmail.com'>Kaushik N Sanji</a>
  */
 
 package year2026
