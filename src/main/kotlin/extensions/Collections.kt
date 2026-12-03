@@ -45,6 +45,24 @@ fun <T> Iterable<T>.distinctPairs(): Collection<Pair<T, T>> =
     }
 
 /**
+ * Extension function on [List] entity of type [T] to return a [Sequence] of Distinct [Pair]s
+ * of elements of type [T].
+ *
+ * If there are `n` elements, then a total of `n*(n-1)/2` distinct element pairs are generated.
+ */
+fun <T> List<T>.distinctPairsAsSequence(): Sequence<Pair<T, T>> =
+    sequence {
+        for (outerIndex in indices) {
+            for (innerIndex in outerIndex + 1 until size) {
+                yield(
+                    this@distinctPairsAsSequence[outerIndex]
+                            to this@distinctPairsAsSequence[innerIndex]
+                )
+            }
+        }
+    }
+
+/**
  * Extension function on [Iterable] entity of type [T] to return a [Collection] of All [Pair]s
  * of elements of type [T].
  *
@@ -54,6 +72,23 @@ fun <T> Iterable<T>.allPairs(): Collection<Pair<T, T>> =
     flatMap { currentElement: T ->
         map { nextElement: T ->
             currentElement to nextElement
+        }
+    }
+
+/**
+ * Extension function on [List] entity of type [T] to return a [Sequence] of All [Pair]s
+ * of elements of type [T].
+ *
+ * If there are `n` elements, then a total of `n * n` element pairs are generated.
+ */
+fun <T> List<T>.allPairsAsSequence(): Sequence<Pair<T, T>> =
+    sequence {
+        for (outerIndex in indices) {
+            for (innerIndex in indices) {
+                yield(
+                    this@allPairsAsSequence[outerIndex] to this@allPairsAsSequence[innerIndex]
+                )
+            }
         }
     }
 
